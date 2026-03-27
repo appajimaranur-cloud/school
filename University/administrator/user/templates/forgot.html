@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+      <style>
+            body {
+            font-family: Arial, sans-serif;
+            background-color: #eef6f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+      .forgot {
+            background-color: #ffffff;
+            padding: 25px;
+            width: 340px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+
+      h2 {
+            text-align: center;
+            color: #1f7a5f;
+            margin-bottom: 20px;
+        }
+
+
+        label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        input{
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3a9987;
+        }
+
+      .p {color:red;}
+      </style>
+</head>
+<body>
+
+<div class="forgot">
+        <h2>FORGOT PASSWORD</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="t1" placeholder="user name" required><br><br>
+    <input type="email" name="t2" placeholder="email id " required><br><br>
+    <input type="tel" name="t3" placeholder="Mobile no" required><br><br>
+    <input type="text" name="t4" placeholder="city" required><br><br>
+
+
+
+    <button type="submit">Send</button>
+
+
+
+</form>
+     {% if msg %}
+            <p class="msg {% if 'sent' in msg %}success{% endif %}">{{ msg }}</p>
+        {% endif %}
+</body>
+</html>

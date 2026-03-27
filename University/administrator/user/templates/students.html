@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+
+	<style>
+		body {
+            font-family: Arial, sans-serif;
+            background-color: #eef6f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+		 input, select {
+            width: 100%;
+            padding: 6px;
+            margin: 8px 0 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .student {
+            background-color: #ffffff;
+            padding: 25px;
+            width: 340px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+
+
+         h2 {
+            text-align: center;
+            color: #1f7a5f;
+            margin-bottom: 20px;
+        }
+
+
+        label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+
+         button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3a9987;
+        }
+
+
+	</style>
+</head>
+<body>
+	<div class="student">
+        <h2>Student</h2>
+      <form method="post">
+          {% csrf_token %}
+    <input type="text"  value="{{s1}}" name="t1" required><br><br>
+    <input type="text" placeholder="First Name" name="t2"  required><br><br>
+    <input type="text"  placeholder="Last Name " name="t3"  required> <br><br>
+    <input type="date"  placeholder="Date Of Birth" name="t4"  required><br><br>
+    <input type="text"  placeholder="Gender"  name="t5"  required ><br><br>
+    <input type="email"  placeholder="Email Id"  name="t6"  required><br><br>
+    <input type="tel" placeholder="Phone Number" pattern="[6-9]{1}[0-9]{9}" name="t7"  required><br><br>
+    <input type="text" placeholder="Address" name="t8"  required><br><br>
+    <input type="date" placeholder="Enrollment Date" name="t9"  required><br><br>
+    <input type="text" placeholder="Course Id" name="t10"  required><br><br>
+       <button type="submit">Submit</button>
+
+  </form>
+
+
+    </div>
+</body>
+</html>

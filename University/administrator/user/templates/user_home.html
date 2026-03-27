@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* Header */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #34495e;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .container {
+            padding: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            width: 250px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #2c3e50;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .header img { width:100%;
+              height:100%; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>University Management System</h1>
+        <p>Manage Students, Faculty, Courses & Results</p>
+    </div>
+    <nav>
+        <a href="{% url 'showindex' %}">Home</a>
+        <a href="{% url 'showstudentdetail' %}">Students Detail</a>
+        <a href="{% url 'showstdepatmentdetail' %}">Department</a>
+        <a href="{% url 'showscoursedetail' %}">Course Detail</a>
+        <a href="{% url 'showfacultydetail' %}">Faculty</a>
+        <a href="{% url 'showenrollmentdetail' %}">Enrollment</a>
+        <a href="{% url 'showexamdetail' %}">Exam Detail</a>
+        <a href="{% url 'showgradedetail' %}">Grades</a>
+        <a href="{% url 'showpaymentdetail' %}">Payment</a>
+        <a href="{% url 'changepassword' %}">Change Password</a>
+        <a href="{% url 'showindex' %}">Logout</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Students</h3>
+                <p>Manage student admissions, profiles, and attendance.</p>
+            </div>
+            <div class="card">
+                <h3>Faculty</h3>
+                <p>View and manage faculty details and assignments.</p>
+            </div>
+            <div class="card">
+                <h3>Courses</h3>
+                <p>Maintain course details, subjects, and schedules.</p>
+            </div>
+            <div class="card">
+                <h3>Results</h3>
+                <p>Publish and manage exam results and grades.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <marquee>
+        <p>&copy; 2026 University Management System</p></marquee>
+    </footer>
+
+</body>
+</html>
